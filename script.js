@@ -49,71 +49,38 @@ const sections = [
     ],
   },
   {
-    title: "3. Shich-Royal — backend",
+    title: "3. Shich-Royal — website development",
     groups: [
       {
-        name: "API development",
-        tasks: [
-          "Complete product API",
-          "Test product endpoints and error handling",
-          "Review customer and address schemas",
-          "Review order schema and populate()",
-          "Create and test a fictional customer order",
-        ],
-        links: [
-          null,
-          [
-            "Express error handling",
-            "https://expressjs.com/en/guide/error-handling.html",
-          ],
-          ["Mongoose subdocuments", "https://mongoosejs.com/docs/subdocs.html"],
-          ["Mongoose populate", "https://mongoosejs.com/docs/populate.html"],
-        ],
-      },
-    ],
-  },
-  {
-    title: "4. Shich-Royal — frontend and integration",
-    groups: [
-      {
-        name: "Full-stack integration",
-        tasks: [
-          "Fetch products from the API and generate menu cards",
-          "Display product information and handle failed requests",
-        ],
-        links: [
-          [
-            "Fetch API",
-            "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
-          ],
-        ],
-      },
-      {
-        name: "Website completion",
+        name: "Pages and content",
         tasks: [
           "Finalize homepage and about page",
           "Finalize menu, photographs, descriptions and prices",
           "Complete location page",
           "Verify Google Maps integration",
           "Verify navigation, contact information and opening hours",
+          "Complete contact page",
+        ],
+      },
+      {
+        name: "Functionality and design",
+        tasks: [
+          "Implement FR/EN language toggle",
           "Test mobile and desktop responsiveness",
+          "Test website links and functionality",
         ],
       },
     ],
   },
   {
-    title: "5. Deployment and final review",
+    title: "4. Deployment and final review",
     groups: [
       {
-        name: "Deployment",
-        tasks: [
-          "Secure private customer and order endpoints",
-          "Update README and deploy website",
-          "Test deployed website",
-        ],
+        name: "Website deployment",
+        tasks: ["Update README and deploy website", "Test deployed website"],
       },
       {
-        name: "Independent knowledge check",
+        name: "Independent backend knowledge check",
         tasks: [
           "Explain the complete frontend-backend-database connection",
           "Write a CRUD route and Mongoose schema independently",
@@ -151,22 +118,45 @@ const initial = [
   "1-1-2",
   "1-1-3",
   "1-1-4",
-  "2-0-0",
-  "3-1-2",
-  "3-1-3",
+  "2-0-2",
+  "2-0-3",
 ];
 
-const storageKey = "holiday-checklist-progress-v1";
+const storageKey = "holiday-checklist-progress-v2";
 const $ = (id) => document.getElementById(id);
+
+// map previous task IDs to updated task IDs
+const previousIds = {
+  "3-1-0": "2-0-0",
+  "3-1-1": "2-0-1",
+  "3-1-2": "2-0-2",
+  "3-1-3": "2-0-3",
+  "3-1-4": "2-0-4",
+  "3-1-5": "2-1-1",
+  "4-0-1": "3-0-0",
+  "4-0-2": "3-0-1",
+  "4-1-0": "3-1-0",
+  "4-1-1": "3-1-1",
+  "4-1-2": "3-1-2",
+};
 
 // load saved progress
 let done = [...initial];
 
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
+  const previous = JSON.parse(
+    localStorage.getItem("holiday-checklist-progress-v1"),
+  );
 
   if (Array.isArray(saved)) {
     done = saved;
+  } else if (Array.isArray(previous)) {
+    done = previous
+      .map((id) =>
+        id.startsWith("0-") || id.startsWith("1-") ? id : previousIds[id],
+      )
+      .filter(Boolean);
   }
 } catch {
   done = [...initial];
@@ -199,12 +189,12 @@ function renderChecklist() {
                 ? `<a href="${group.url}" target="_blank" rel="noopener noreferrer">Open course ↗</a>`
                 : ""
             }
+
           </div>
 
           ${group.tasks
             .map((task, k) => {
               const id = `${i}-${j}-${k}`;
-              const link = group.links?.[k];
 
               return `
               <div class="task">
@@ -216,12 +206,6 @@ function renderChecklist() {
                   />
                   <span>${task}</span>
                 </label>
-
-                ${
-                  link
-                    ? `<a href="${link[1]}" target="_blank" rel="noopener noreferrer">${link[0]} ↗</a>`
-                    : ""
-                }
               </div>
             `;
             })
@@ -254,6 +238,7 @@ function updateProgress() {
   $("remaining").textContent = total - completed;
   $("total").textContent = total;
 
+  // update section progress
   sections.forEach((section, i) => {
     const sectionTotal = section.groups.reduce(
       (sum, group) => sum + group.tasks.length,
