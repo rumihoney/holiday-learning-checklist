@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Holiday learning checklist</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <main class="container">
+      <header>
+        <p class="muted">December 28, 2026 – January 4, 2027</p>
+        <h1>Holiday Learning Checklist</h1>
+        <p class="muted">
+          Review backend concepts, complete bootcamp lessons and labs, and
+          finish the Shich-Royal website.
+        </p>
+      </header>
+
+      <!-- overall progress -->
+      <section class="card">
+        <h2>Overall progress</h2>
+        <h1 id="percentage">0%</h1>
+
+        <div class="progress-track">
+          <div id="overall-bar" class="progress-fill"></div>
+        </div>
+
+        <div class="stats">
+          <div>
+            <span>Completed</span>
+            <strong id="completed">0</strong>
+          </div>
+          <div>
+            <span>Remaining</span>
+            <strong id="remaining">0</strong>
+          </div>
+          <div>
+            <span>Total tasks</span>
+            <strong id="total">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- generated checklist -->
+      <div id="sections"></div>
+
+      <!-- controls -->
+      <div class="actions">
+        <button id="copy">Copy checklist</button>
+        <button id="reset">Reset progress</button>
+      </div>
+
+      <p id="status" class="muted" role="status"></p>
+
+      <!-- daily workload -->
+      <section class="card">
+        <h2>Recommended daily workload</h2>
+        <h3>3 hours per day</h3>
+
+        <div class="workload-bar">
+          <div class="bootcamp"></div>
+          <div class="fcc"></div>
+          <div class="project"></div>
+        </div>
+
+        <div class="workload-row">
+          <span>Bootcamp lessons and labs</span>
+          <strong>90 min</strong>
+        </div>
+
+        <div class="workload-row">
+          <span>freeCodeCamp</span>
+          <strong>30 min</strong>
+        </div>
+
+        <div class="workload-row">
+          <span>Shich-Royal</span>
+          <strong>60 min</strong>
+        </div>
+      </section>
+
+      <!-- schedule -->
+      <section class="card">
+        <h2>Suggested schedule</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Bootcamp</th>
+                <th>Shich-Royal</th>
+              </tr>
+            </thead>
+            <tbody id="schedule"></tbody>
+          </table>
+        </div>
+
+        <p class="muted">
+          Use freeCodeCamp for 30 minutes each day to supplement your learning.
+        </p>
+      </section>
+
+      <footer class="muted">
+        Progress is automatically saved on this device.
+      </footer>
+    </main>
+  </body>
+</html>

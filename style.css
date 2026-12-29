@@ -1,0 +1,281 @@
+/* global styles */
+:root {
+  color-scheme: dark;
+  --background: #16181c;
+  --card: #202329;
+  --text: #f1f3f5;
+  --muted: #aeb5c0;
+  --border: #383e47;
+  --green: #38b976;
+  --track: #353b43;
+  --link: #92baff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 32px 20px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 32px;
+}
+h2 {
+  font-size: 18px;
+}
+h3 {
+  font-size: 15px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+header {
+  margin-bottom: 25px;
+}
+
+/* cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 15px;
+}
+
+/* progress bars */
+#percentage {
+  color: var(--green);
+  font-size: 38px;
+}
+
+.progress-track {
+  height: 8px;
+  background: var(--track);
+  border-radius: 10px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.section-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* statistics */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 20px;
+}
+
+.stats span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stats strong {
+  font-size: 24px;
+}
+
+#completed {
+  color: var(--green);
+}
+
+/* checklist */
+.group {
+  margin-top: 15px;
+}
+
+.group + .group {
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+
+.group-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.task {
+  margin: 8px 0;
+}
+
+.task label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 4px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+input:checked + span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+a {
+  color: var(--link);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.task a {
+  display: block;
+  margin-left: 27px;
+}
+
+/* buttons */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 15px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--track);
+}
+
+/* daily workload */
+.workload-bar {
+  display: flex;
+  height: 15px;
+  border-radius: 7px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.bootcamp {
+  width: 50%;
+  background: #64748b;
+}
+
+.fcc {
+  width: 16.67%;
+  background: #0d9488;
+}
+
+.project {
+  width: 33.33%;
+  background: #6366f1;
+}
+
+.workload-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+/* schedule */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+}
+
+td:first-child {
+  white-space: nowrap;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+}
+
+/* mobile layout */
+@media (max-width: 600px) {
+  .container {
+    padding: 20px 12px;
+  }
+  .card {
+    padding: 16px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  table {
+    font-size: 12px;
+  }
+  .actions button {
+    flex: 1;
+  }
+}
