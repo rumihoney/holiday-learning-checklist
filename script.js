@@ -128,8 +128,8 @@ const sections = [
 const schedule = [
   ["Dec. 29", "Lesson 7", "User & Orders Model"],
   ["Dec. 30", "Lesson 8", "Authentication"],
-  ["Dec. 31", "Lesson 9", "Menu and homepage"],
-  ["Jan. 1", "Lesson 10", "Remaining website content"],
+  ["Dec. 31", "Lesson 9", "Authorization, Ownership & Testing"],
+  ["Jan. 1", "Lesson 10", "Authorization cont."],
   ["Jan. 2", "Lab 3", "SQL"],
   ["Jan. 3", "Lab 1", "Bootstrap"],
   ["Jan. 4", "Lab 2", "Git"],
