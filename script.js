@@ -126,13 +126,20 @@ const sections = [
 
 // schedule data
 const schedule = [
-  ["Dec. 29", "Lesson 7", "User & Orders Model"],
-  ["Dec. 30", "Lesson 8", "Authentication"],
-  ["Dec. 31", "Lesson 9", "Authorization, Ownership & Testing"],
-  ["Jan. 1", "Lesson 10", "Authorization cont."],
-  ["Jan. 2", "Lab 3", "SQL"],
-  ["Jan. 3", "Lab 1", "Bootstrap"],
-  ["Jan. 4", "Lab 2", "Git"],
+  [
+    "Dec. 29",
+    "Lesson 7-8: User/Orders Model & Authentication",
+    "Contact page & menu",
+  ],
+  [
+    "Dec. 30",
+    "Lesson 9-10: Authorization & Ownership",
+    "Contact page & menu cont.",
+  ],
+  ["Dec. 31 — Jan. 1", "—", "—"],
+  ["Jan. 2", "Lab 3: SQL", "FR/EN language toggle"],
+  ["Jan. 3", "Lab 1: Bootstrap", "Mobile layout"],
+  ["Jan. 4", "Lab 2: Git", "Final testing"],
 ];
 
 // previously completed tasks
