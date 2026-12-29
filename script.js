@@ -150,7 +150,6 @@ const initial = [
 ];
 
 const storageKey = "holiday-checklist-progress-v1";
-
 const $ = (id) => document.getElementById(id);
 
 // load saved progress
@@ -172,7 +171,6 @@ function renderChecklist() {
     .map(
       (section, i) => `
     <section class="card">
-
       <h2>${section.title}</h2>
 
       <div class="section-progress">
@@ -186,7 +184,6 @@ function renderChecklist() {
         .map(
           (group, j) => `
         <div class="group">
-
           <div class="group-heading">
             <h3>${group.name}</h3>
 
@@ -222,19 +219,17 @@ function renderChecklist() {
             `;
             })
             .join("")}
-
         </div>
       `,
         )
         .join("")}
-
     </section>
   `,
     )
     .join("");
 }
 
-// update overall and section progress
+// update progress
 function updateProgress() {
   const checkboxes = document.querySelectorAll(".task input");
   const total = checkboxes.length;
@@ -265,26 +260,20 @@ function updateProgress() {
     $("bar-" + i).style.width = `${(sectionDone / sectionTotal) * 100}%`;
   });
 
+  // save progress locally
   try {
     localStorage.setItem(storageKey, JSON.stringify(done));
   } catch {
-    $("status").textContent = "Progress could not be saved.";
+    if ($("status")) {
+      $("status").textContent = "Progress could not be saved.";
+    }
   }
 }
 
-// update progress when a checkbox changes
+// listen for checkbox changes
 $("sections").addEventListener("change", updateProgress);
 
-// reset to original progress
-$("reset").addEventListener("click", () => {
-  if (confirm("Reset to your original 10 completed tasks?")) {
-    done = [...initial];
-    renderChecklist();
-    updateProgress();
-  }
-});
-
-// generate the schedule
+// generate schedule
 $("schedule").innerHTML = schedule
   .map(
     (row) => `
@@ -295,61 +284,6 @@ $("schedule").innerHTML = schedule
   )
   .join("");
 
-// copy checklist as markdown
-$("copy").addEventListener("click", async () => {
-  let text =
-    "# Holiday full-stack learning checklist\n" +
-    "December 28, 2026 – January 4, 2027\n\n";
-
-  sections.forEach((section, i) => {
-    text += `## ${section.title}\n\n`;
-
-    section.groups.forEach((group, j) => {
-      text += `### ${group.name}\n`;
-
-      if (group.url) {
-        text += `[Open course](${group.url})\n`;
-      }
-
-      group.tasks.forEach((task, k) => {
-        const checked = done.includes(`${i}-${j}-${k}`) ? "x" : " ";
-        text += `- [${checked}] ${task}\n`;
-
-        const link = group.links?.[k];
-
-        if (link) {
-          text += `  - [${link[0]}](${link[1]})\n`;
-        }
-      });
-
-      text += "\n";
-    });
-  });
-
-  text += "## Daily workload\n";
-  text += "- Bootcamp: 90 min\n";
-  text += "- freeCodeCamp: 30 min\n";
-  text += "- Shich-Royal: 60 min\n\n";
-  text += "## Suggested schedule\n";
-
-  schedule.forEach((row) => {
-    text += `- ${row.join(" — ")}\n`;
-  });
-
-  try {
-    await navigator.clipboard.writeText(text);
-    $("status").textContent = "Checklist copied!";
-  } catch {
-    const field = document.createElement("textarea");
-    field.value = text;
-    field.style.width = "100%";
-
-    $("status").textContent = "Copy the selected text manually.";
-    $("status").append(field);
-    field.select();
-  }
-});
-
-// initialize the application
+// initialize application
 renderChecklist();
 updateProgress();
